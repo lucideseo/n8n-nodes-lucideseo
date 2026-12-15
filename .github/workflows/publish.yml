@@ -1,0 +1,33 @@
+# Publishes the package to npm with a provenance statement when a version tag (for example 1.0.1) is pushed.
+# n8n requires community nodes to be published from GitHub Actions with provenance.
+#
+# One-time setup on npmjs.com: package settings → Trusted Publishers → GitHub Actions,
+# repository lucideseo/n8n-nodes-lucideseo, workflow publish.yml. No npm token is stored here.
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Release
+        run: npm run release

@@ -1,0 +1,58 @@
+{
+	"name": "n8n-nodes-lucideseo",
+	"version": "1.0.0",
+	"description": "LucideSEO for n8n: get new pages, approve them, publish them anywhere and track how you show up in Google and AI answers.",
+	"license": "MIT",
+	"homepage": "https://lucideseo.com",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"seo",
+		"aeo",
+		"ai search",
+		"content",
+		"lucideseo"
+	],
+	"author": {
+		"name": "LucideSEO",
+		"email": "hello@lucideseo.com",
+		"url": "https://lucideseo.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/lucideseo/n8n-nodes-lucideseo.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/LucideSeoApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/LucideSeo/LucideSeo.node.js",
+			"dist/nodes/LucideSeoTrigger/LucideSeoTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^1.6.3",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "21.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
