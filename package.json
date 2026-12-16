@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-lucideseo",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "LucideSEO for n8n: get new pages, approve them, publish them anywhere and track how you show up in Google and AI answers.",
 	"license": "MIT",
 	"homepage": "https://lucideseo.com",
